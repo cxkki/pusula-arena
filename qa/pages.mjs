@@ -1,0 +1,67 @@
+import { chromium } from 'playwright'
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const url = 'https://cxkki.github.io/pusula-arena/'
+const live = process.argv.includes('--live')
+const browser = await chromium.launch({
+  channel: process.env.CHANNEL || 'chrome',
+  headless: true,
+  args: ['--enable-unsafe-swiftshader'],
+})
+try {
+  const p = await browser.newPage({ viewport: { width: 1152, height: 648 } })
+  const errors = [],
+    sockets = []
+  p.setDefaultTimeout(18000)
+  p.on('pageerror', (e) => errors.push(e.message))
+  p.on('websocket', (s) => sockets.push(s.url()))
+  if (!live)
+    await p.route(url, (route) =>
+      route.fulfill({ path: 'docs/index.html', contentType: 'text/html; charset=utf-8' })
+    )
+  const response = await p.goto(url)
+  assert.equal(response.status(), 200)
+  assert.ok(
+    (await response.body()).equals(readFileSync('docs/index.html')),
+    'The published game should match the local bundle'
+  )
+  assert.equal(await p.locator('meta[property="og:image"]').getAttribute('content'), url + 'card.jpg')
+  if (live) {
+    const image = await p.request.get(url + 'card.jpg')
+    assert.equal(image.status(), 200)
+    assert.ok((await image.body()).equals(readFileSync('docs/card.jpg')))
+  }
+  await p.waitForFunction(() => document.querySelector('#arena').width > 300)
+  assert.equal(await p.locator('#error').isVisible(), false)
+  await p.keyboard.press('q')
+  await p.waitForFunction(() => document.querySelector('#b small').textContent === '89 / 100')
+  await p.locator('#raid').click()
+  assert.equal(await p.locator('.crewCard').count(), 15)
+  await p.locator('[data-id="volta"]').click()
+  await p.locator('#applyCrew').click()
+  await p.waitForSelector('#hud.raid')
+  assert.equal(await p.locator('#a .name span').textContent(), 'VOLTA')
+  await p.reload()
+  await p.locator('#duel').click()
+  assert.equal(await p.locator('#quick').count(), 0)
+  await p.locator('#pairStart').click()
+  await p.waitForFunction(() => document.querySelector('#time').innerText === '89')
+  await p.keyboard.press('i')
+  await p.waitForFunction(() => document.querySelector('#a small').textContent === '89 / 100')
+  await p.keyboard.press('q')
+  await p.waitForFunction(() => document.querySelector('#b small').textContent === '89 / 100')
+  await p.keyboard.press('Escape')
+  await p.locator('#restart').click()
+  await p.goto('about:blank')
+  await p.goto(url + '#duel')
+  await p.locator('#pairPick').click()
+  assert.equal(await p.locator('.crewCard').count(), 15)
+  assert.deepEqual(errors, [])
+  assert.deepEqual(sockets, [])
+  console.log(
+    (live ? 'Public GitHub Pages' : 'Local Pages preview') +
+      ' passed. Exact bundle, bot hit, raid, two-player damage, direct duel, 15 captains, zero sockets.'
+  )
+} finally {
+  await browser.close()
+}

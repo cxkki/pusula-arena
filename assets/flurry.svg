@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Blazing flurry</title>
+  <defs>
+    <linearGradient id="night" x2=".8" y2=".35">
+      <stop stop-color="#21104c"/><stop offset=".52" stop-color="#6317ae"/><stop offset="1" stop-color="#a419ab"/>
+    </linearGradient>
+    <linearGradient id="comet" x2=".2" y2="1">
+      <stop stop-color="#fffab4"/><stop offset=".23" stop-color="#ff964a"/><stop offset=".53" stop-color="#ff2e90"/><stop offset="1" stop-color="#811487" stop-opacity="0"/>
+    </linearGradient>
+    <g id="hit" stroke-linejoin="round">
+      <path fill="#fa22bd" d="M-43 92-47 15-57 43-46-34-37-23-21-60-16-37 14-50 37-30 47-42 53 24 43 15 38 107Z"/>
+      <path fill="url(#comet)" d="M-38 125-40-21-8-35 42-16 34 134 24 83 11 151Z"/>
+      <path fill="#fffdf3" d="M-45 82-44-13-31-31-31 13ZM46-17 42 79 31 16 33-20ZM-16 17-11 138 2 43Z"/>
+      <g stroke="#281030">
+        <path stroke-width="6" fill="#ec5d43" d="M-22 98-24 34-38 17-42-9-33-20-26-22-21-30-10-33 0-40 11-40 35-30 37-12 44-1 35 23 25 36 27 98Z"/>
+        <path fill="#ffb059" stroke-width="4" d="M-39-15-29-21-24-20-19-30-6-32 4-40 14-37 18-33 32-31 37-23 34-3 17 2 1 11-9 11-18 17-34 11Z"/>
+        <path fill="#ffb668" stroke-width="4" d="M18 28 34 24 43 4 38-5 17-10 2-4Q-4 3 6 8L17 7 11 13"/>
+      </g>
+      <path fill="#361239" d="M-25-24-18 16-23 13-27-19ZM-7-32-3 10-9 9-11-29ZM15-32 15-9 10-8 12-36ZM-27 4-12 7-15 10ZM4-4 9-2 14 4ZM-20 23 7 20-8 25Z"/>
+      <path fill="#fff8b6" d="M-35-12-29-16-29-7-34-6ZM-20-23-13-28-12-18-19-13ZM-3-30 5-36 11-32 5-22-2-22ZM18-29 28-28 33-21 17-17ZM7-3 19-7 32-4 16 0Z"/>
+      <path fill="#9c254b" d="M-22 31 2 35 22 28 24 88-19 87Z"/>
+      <path fill="#ffe18b" d="M-24 11-15 39-12 118-24 68ZM23 19 29 24 28 112 16 63Z"/>
+      <path fill="url(#comet)" d="M-23 35 2 42 22 33 32 169-33 169Z"/>
+      <path fill="#fff" d="M-10 35 1 43-10 132ZM29 51 24 67 21 164Z"/>
+    </g>
+  </defs>
+  <path fill="url(#night)" d="M0 0H100V100H0Z"/>
+  <path fill="#301067" d="M0 50 42 0H31L0 22ZM0 100V86L74 17 45 64 100 24 100 41 13 100ZM43 100 100 72 100 100Z"/>
+  <path fill="#ed2caf" d="M0 12 21 0H34L0 24ZM0 79 90-7 0 93ZM48 100 100 68 100 83 67 100Z"/>
+  <path fill="#ff99f4" d="M0 65 35 34 0 73ZM14 100 100 33 100 41ZM68 100 108 73 100 86ZM36 20 57-5 47-5Z"/>
+  <use href="#hit" transform="translate(24 30) rotate(34) scale(.38)"/>
+  <use href="#hit" transform="translate(72 19) rotate(53) scale(.35)"/>
+  <use href="#hit" transform="translate(57 57) rotate(46) scale(.58)"/>
+  <path fill="#fff9db" d="M0 80 37 52 0 88ZM28 100 54 78 39 100ZM84 46 90 40 95 31 94 40 101 38 93 44 87 53 88 46ZM41 17 45 8 46 15 52 14 46 18 42 25 42 19 35 20Z"/>
+</svg>

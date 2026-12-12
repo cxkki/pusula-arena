@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Wind dash</title>
+  <defs>
+    <linearGradient id="ocean" x2=".6" y2=".8">
+      <stop stop-color="#081744"/><stop offset=".43" stop-color="#084bb6"/><stop offset="1" stop-color="#063582"/>
+    </linearGradient>
+    <linearGradient id="runner" x2=".7" y2=".36">
+      <stop stop-color="#00b6ff"/><stop offset=".44" stop-color="#36faff"/><stop offset=".97" stop-color="#fff"/>
+    </linearGradient>
+    <path id="sprint" d="M5 88 17 74 28 68 35 58 38 53 53 41 45 38 33 41 22 40 14 43 12 41 16 35 25 35 42 29 60 30 66 27 62 22 57 20 64 19 60 13 68 15 73 10 82 11 80 13 88 15 84 19 82 23 84 27 80 27 77 32 71 31 68 36 65 43 73 45 83 36 88 33 93 37 92 42 85 43 81 49 73 56 60 54 54 58 67 60 71 66 69 72 56 83 56 90 53 92 45 86 47 80 55 70 41 68 30 76 18 81Z"/>
+  </defs>
+  <path fill="url(#ocean)" d="M0 0H100V100H0Z"/>
+  <path fill="#0072db" d="M0 13 73 0 34 15 100 0 100 10 0 49ZM0 61 67 36 0 74ZM0 88 100 23 100 44 14 100H0ZM55 100 100 57 100 72Z"/>
+  <path fill="#00c8fa" d="M0 28 55 12 0 21ZM0 37 61 23 0 52ZM0 57 42 41 0 64ZM0 76 64 41 0 88ZM5 100 70 61 22 100ZM54 98 105 53 105 60Z"/>
+  <path fill="#57fcff" d="M0 40 60 25 0 46ZM6 56 62 39 22 56 32 49ZM0 72 59 44 19 68 27 60ZM2 98 42 73 25 88 19 89ZM66 88 100 60 100 66Z"/>
+  <g stroke-linejoin="round">
+    <use href="#sprint" fill="#0076e5" stroke="#009cff" stroke-width="8"/>
+    <use href="#sprint" fill="#033072" stroke="#47faff" stroke-width="4"/>
+    <use href="#sprint" fill="url(#runner)" stroke="#042561" stroke-width="2.8"/>
+  </g>
+  <path fill="#13ccef" d="M15 38 42 31 53 33 40 35 33 39 22 38 16 41ZM35 61 49 52 61 43 56 52 49 58 53 61 41 63 22 76ZM65 49 74 50 85 41 84 44 73 54 58 52ZM54 67 67 65 50 84 58 71Z"/>
+  <path fill="#fff" d="M47 54 62 36 66 40 60 45ZM24 35 45 30 59 32 41 33ZM20 75 28 69 34 66 29 71ZM43 62 56 58 67 62 55 61ZM75 47 84 36 87 38Z"/>
+  <path fill="#082764" d="M49 38 56 37 53 42ZM61 49 66 40 68 45ZM71 30 66 27 68 33Z"/>
+  <path fill="#fff" d="M0 31 57 21 28 24ZM0 42 28 35 0 47ZM0 63 53 40 0 68ZM0 87 35 63 0 92ZM22 100 53 74 30 100ZM67 96 100 68 100 72Z"/>
+  <path fill="#ccffff" d="M0 13 28 8 0 16ZM90 55 100 42 96 53 100 57 94 58 85 70 89 58 83 57ZM31 15 35 7 36 13 42 13 35 17 30 24 31 18 23 18Z"/>
+</svg>

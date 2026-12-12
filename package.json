@@ -1,0 +1,33 @@
+{
+  "name": "pusula-arena",
+  "version": "1.4.0",
+  "description": "A 3D pirate brawler for browsers with solo raids and shared-keyboard duels.",
+  "scripts": {
+    "test": "node --test qa/*.test.mjs",
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "check": "node qa/browser.mjs && node qa/audio.mjs && node qa/raid.mjs && node qa/languages.mjs && node qa/specials.mjs",
+    "local": "node launch.mjs",
+    "format": "prettier --write src/*.js src/style.css qa/*.mjs build.mjs server.mjs launch.mjs",
+    "card": "node qa/card.mjs",
+    "pages": "node qa/pages.mjs"
+  },
+  "keywords": [],
+  "author": "cxkki",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.187.0",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@fontsource/lilita-one": "^5.3.1",
+    "@fontsource/nunito-sans": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2"
+  },
+  "homepage": "https://cxkki.github.io/pusula-arena/",
+  "repository": "https://github.com/cxkki/pusula-arena.git"
+}

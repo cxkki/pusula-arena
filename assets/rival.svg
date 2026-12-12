@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="#1b1633" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+  <title>Captain of the Solar Corsairs</title>
+  <defs>
+    <linearGradient id="sunset" x2="0" y2="1">
+      <stop stop-color="#bc1654"/>
+      <stop offset="1" stop-color="#ff8616"/>
+    </linearGradient>
+    <linearGradient id="silver" x2=".2" y2="1">
+      <stop stop-color="#ffffef"/>
+      <stop offset="1" stop-color="#b1b8dc"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sunset)" stroke="none" d="M0 0H256V256H0Z"/>
+  <path fill="#ffb63f" stroke="none" d="M0 51 115 147 0 91ZM0 110 124 157 0 140ZM0 154 80 165 0 180ZM193 156 256 110V136ZM188 178 256 151V178ZM161 100 256 8V41Z"/>
+  <path fill="#ffef80" stroke="none" d="M0 105 22 107 0 114ZM14 132 19 146 33 151 19 155 14 169 10 155-4 151 10 146ZM222 133 254 109 249 123Z"/>
+  <!-- Raised collar and shoulders. -->
+  <path fill="#ff6b20" d="M-5 259Q7 225 48 216L69 183 97 202 171 182 242 160 209 215Q254 217 261 253Z"/>
+  <path fill="#b62829" d="M37 239 22 254 61 227 52 235 95 219 69 214 27 227ZM190 232 240 225 218 222 173 224 155 262 216 260Z" stroke="none"/>
+  <path fill="#24213e" d="M20 169 78 191 152 183Q188 154 234 154L218 170 243 166 221 190 227 194 193 217 209 219 168 260H89L52 215 54 210Z"/>
+  <path fill="#514166" stroke="none" d="M186 171 216 160 206 174 228 171 211 186 216 195 196 203ZM30 177 55 189 65 212 49 197Z"/>
+  <path fill="#934032" d="M95 191 105 241 177 217 158 199 165 145Z"/>
+  <path fill="#d97842" stroke="none" d="M105 228Q141 224 155 194L168 209 133 237 112 243Z"/>
+  <g transform="rotate(6 128 128)">
+    <!-- Sweep of silver hair. -->
+    <path d="M48 151 34 163 38 138 21 148 31 107 17 111 33 79 15 79 46 56 26 45 61 36 49 6 86 24 96-3 116 11 158-19 151 6 195-4 176 16 223 18 201 37 248 53 220 65 256 77 219 90 239 117 208 117 231 141 201 139 217 166 190 158 195 184 174 173 171 187 81 153Z" fill="url(#silver)"/>
+    <path d="M38 85 48 59 65 81 116 37 194 35 218 42 195 56 236 77 196 79 225 106 196 103 217 132 193 125 202 154 177 132 164 160 62 126 36 148 46 95 29 104Z" fill="#9299c5" stroke="none"/>
+    <path d="M38 57 70 40 56 17 87 30 92 14 105 23 146 0 135 19 169 4 149 30 187 25 120 62Z" fill="#fffdf3" stroke="none"/>
+    <path d="M174 108C201 87 219 118 188 150L173 157Z" fill="#ea924c"/>
+    <path d="M68 76 Q43 120 54 147L51 160Q60 185 97 210L108 212Q147 203 174 170L184 141 178 82Z" fill="#ed9950"/>
+    <path d="M56 115 69 80 164 81 180 109 174 150 157 160 159 174 143 190 105 210 125 198 139 184 152 154 161 121 132 102 125 112 91 95 70 110 70 98Z" stroke="none" fill="#bc563b"/>
+    <path fill="#d77b42" d="M170 125C187 96 217 106 196 138 178 171 171 156 166 150" stroke-width="3.7"/>
+    <path d="M193 124Q190 114 177 135L184 132Q184 145 177 146" stroke-width="2.6" fill="#af4734"/>
+    <path fill="#ffc440" d="M178 149 188 157 179 169 170 158Z"/>
+    <path d="M177 154 175 158 179 160 182 156Z" fill="white" stroke="none"/>
+    <!-- Narrow eyes, cheek paint and smirk. -->
+    <path d="M58 120 84 127Q79 136 68 134L60 130ZM106 128Q125 115 152 114 135 141 106 128Z" fill="#fff8d8" stroke-width="2.7"/>
+    <path fill="#f35f37" d="M63 121 74 124Q78 135 69 133 62 130 63 121ZM115 123 128 119Q134 132 122 133 115 133 115 123Z" stroke-width="2"/>
+    <g fill="#241730" stroke="none">
+      <ellipse cx="67" cy="126" rx="3.4" ry="5"/>
+      <ellipse cx="120" cy="126" rx="3.8" ry="5"/>
+    </g>
+    <path d="M54 117 84 126Q64 114 54 117ZM104 128Q125 111 157 111L145 121 148 115Q131 115 104 128Z" fill="#241730"/>
+    <path d="M54 102Q72 106 88 122L85 124Q65 110 54 111ZM101 121 104 114 109 114Q131 99 159 101 132 107 101 121Z" fill="#332041"/>
+    <path d="M90 128 80 150 95 153" fill="#b85635" stroke-width="2.8"/>
+    <path d="M92 137 90 143" stroke="#ffce76" stroke-width="3.4"/>
+    <path d="M142 136 165 122 160 136 134 147ZM140 150 159 142 154 153 134 159Z" fill="#bb2443" stroke="none"/>
+    <path d="M79 168Q106 171 138 155 132 171 106 175Z" fill="#fffdf0" stroke-width="3"/>
+    <path d="M85 167Q101 168 138 155M94 181Q101 183 107 181" stroke-width="2.5"/>
+    <path d="M97 203 103 197 109 201 120 198 107 209 102 208Z" fill="#422c45" stroke-width="2"/>
+    <!-- Broad headband and polished sun badge. -->
+    <path d="M43 69Q117 30 203 91L180 112Q98 74 50 102Z" fill="#ad2436"/>
+    <path d="M46 73Q101 49 197 92L190 97Q116 68 52 89Z" fill="#ff5626" stroke="none"/>
+    <path d="M48 91 75 84M129 83 180 102" stroke="#ffb230" stroke-width="3.7"/>
+    <path d="M89 51 106 47 132 65 124 92 99 102 80 88Z" fill="#c46124"/>
+    <path d="M85 52 103 48 126 63 119 89 96 98 77 84Z" fill="#ffd036" stroke-width="3.6"/>
+    <path d="M86 54 102 50 112 56 80 82ZM99 94 119 68 115 86Z" fill="#fff7a4" stroke="none"/>
+    <path d="M86 71 96 68 103 57 106 68 118 73 105 77 97 88 95 77Z" fill="#a32439" stroke-width="2.6"/>
+    <path fill="url(#silver)" d="M28 119Q41 80 62 68L38 78 70 55Q59 50 33 62 56 38 91 42L88 49 114 36 101 53Q161 60 167 30L162 48 209 35Q199 59 170 63L208 72 182 80 215 105 179 99 183 106 163 142 162 106 153 114 155 87 137 65 121 56 137 81 110 60 85 60 66 84 65 71Z"/>
+    <path fill="#fffefa" stroke="none" d="M46 53Q66 39 92 36L87 47 136 26 128 41 163 29 151 46 185 38 146 54 102 47 108 41 70 55 80 45Z"/>
+    <path fill="#848cba" stroke="none" d="M170 63 180 71 161 65 180 91 159 81 162 100 139 63 119 53Z"/>
+  </g>
+  <path d="M54 193 80 212 79 200 112 222 161 207 159 196 197 170 190 195 207 189 177 225 194 224 155 261H83L65 224Z" fill="#26223d"/>
+  <path d="M67 209 89 225 88 214 104 225 90 230ZM174 209 176 200 187 187 176 211 187 205 171 224 181 224 161 245 161 239 143 246Z" fill="#605072" stroke="none"/>
+  <path d="M69 229Q113 267 171 219" stroke-width="12"/>
+  <path d="M69 229Q113 267 171 219" stroke-width="6" stroke="#e79326"/>
+  <path d="M69 229Q113 260 171 219" stroke-width="3" stroke="#fff591"/>
+  <path d="M109 225 132 242 111 267 91 245Z" fill="#ffbd2a"/>
+  <path d="M109 235 123 243 111 255 100 245Z" fill="#ff5132" stroke-width="3"/>
+</svg>
