@@ -12,7 +12,7 @@ The release work used OpenAI Codex with GPT-6. A complete model-by-model record 
 
 The browser runs Three.js, WebGL 2 and Web Audio. Bot opponents use hand-coded rules for timing, positioning, target choice and abilities. No language model runs during gameplay. Playing requires no API key or AI service. High scores and the chosen language stay in browser storage.
 
-Both local play and the optional Node.js server run the same 60 Hz simulation. GitHub Pages serves the static game. The second player on the website shares your keyboard. The optional server supports two browser sessions via WebSockets.
+The website supports one-keyboard duels and [Online VS](https://cxkki.github.io/pusula-arena/#online) on separate devices. PeerJS connects two browsers over WebRTC. The waiting player hosts a 60 Hz match clock and both browsers replay the same ordered inputs. The optional Node.js server supports a separate pool of two-browser matches via WebSockets.
 
 ## From 3D models to the harbor
 

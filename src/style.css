@@ -1850,3 +1850,230 @@ html:is(:lang(ar), :lang(ru), :lang(uk), :lang(zh), :lang(ko), :lang(ja), :lang(
     display: none;
   }
 }
+
+/* The online lobby is shown only on the hosted game. */
+#modes #duel.onlineMode {
+  color: #042839;
+  background: linear-gradient(#abfff6, #49e4d6 56%, #19acb5);
+  box-shadow:
+    inset 0 0.11em #e2fffa,
+    inset 0 -0.16em #139190,
+    0 0.18em var(--edge);
+}
+#overlay section:has(.joinRoom, .duelQueue) {
+  width: min(94vw, 29em);
+  padding: 1.3em 1.55em;
+  font-size: clamp(14px, min(1.3vw, 2.45vh), 21px);
+  background:
+    radial-gradient(ellipse at 50% 0, #205677, transparent 70%), linear-gradient(150deg, #1d3858, #0b1c34 80%);
+}
+#overlay section:has(.joinRoom, .duelQueue) h1 {
+  font-size: 2.05em;
+  margin-bottom: 0.48em;
+}
+#content:has(.joinRoom, .duelQueue) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75em;
+}
+#content:has(.joinRoom, .duelQueue) button {
+  min-height: 2.9em;
+  padding-inline: 0.85em;
+  overflow-wrap: anywhere;
+}
+#onlinePick {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  text-align: start;
+  border: 0.1em solid #5f8ca8;
+  border-radius: 0.86em;
+  background: linear-gradient(115deg, #11233c, #15374f);
+  padding-block: 0.52em;
+}
+#onlinePick strong {
+  margin-inline-start: auto;
+  color: #83ffef;
+  text-align: end;
+}
+#onlinePick svg {
+  color: #92bece;
+  width: 0.95em;
+  flex: none;
+}
+[dir='rtl'] #onlinePick svg {
+  transform: scaleX(-1);
+}
+.duelFaces {
+  display: flex;
+  align-items: center;
+  direction: ltr;
+}
+.duelFaces img,
+.duelQueue img,
+.duelQueue span {
+  width: 3.2em;
+  aspect-ratio: 1;
+  background: #167788;
+  border-radius: 50%;
+  border: 0.12em solid var(--rim);
+  box-shadow:
+    0 0 0 0.14em var(--edge),
+    0 0.25em 0.33em #08183195;
+}
+.duelFaces img:first-child:not(:last-child) {
+  width: 2.7em;
+  transform: translateX(68%);
+  border-color: #97ddd9;
+}
+.duelFaces img:nth-child(2) {
+  transform: translateX(-82%);
+  margin-inline-end: -1.05em;
+}
+#content .peerNote {
+  display: flex;
+  align-items: center;
+  gap: 0.72em;
+  color: #d3ecf7;
+  font-size: 0.88em;
+  line-height: 1.28;
+  padding-inline: 0.25em;
+  text-align: start;
+}
+.peerNote svg {
+  width: 1.6em;
+  height: 1.6em;
+  flex: none;
+  color: #78e7df;
+}
+#content .joinRoom {
+  border-top: 1px solid #6187a1a1;
+  margin-top: 0.22em;
+  padding-top: 0.93em;
+}
+#content .joinRoom input {
+  text-align: center;
+  width: 54%;
+  min-width: 0;
+  min-height: 2.9em;
+  font-size: max(16px, 1em);
+}
+#content .joinRoom input:valid {
+  border-color: #76eddf;
+  color: #8dffed;
+}
+.otherModes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  color: #c6e7fc;
+  font-size: 0.92em;
+}
+.otherModes button + button {
+  border-inline-start: 1px solid #6187a1a1;
+}
+.duelQueue {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.55em;
+  padding: 0.5em 0;
+}
+.duelQueue svg {
+  width: 2.15em;
+  height: 2.15em;
+  color: var(--rim);
+}
+.duelQueue img {
+  width: 5em;
+}
+.duelQueue span {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  font:
+    400 2.5em Lilita,
+    sans-serif;
+  background: #102a47;
+  color: #87fff0;
+  border: 0.06em dashed #7cf5eb;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .duelQueue span {
+    animation: lookingForDuel 1.55s infinite;
+  }
+}
+@keyframes lookingForDuel {
+  from {
+    box-shadow: 0 0 0 0 #77ffee80;
+  }
+  to {
+    box-shadow: 0 0 0 0.4em #77ffee00;
+  }
+}
+#content:has(.duelQueue) .code,
+#roomLink {
+  background: #0b1b32;
+  color: #97fff3;
+  padding: 0.33em 0.72em;
+  border-radius: 0.45em;
+  border: 1px solid #429b9e;
+  user-select: all;
+}
+#roomLink {
+  width: 100%;
+  min-width: 0;
+  font-size: max(16px, 0.92em);
+}
+@media (max-width: 410px) {
+  #overlay section:has(.joinRoom, .duelQueue) {
+    padding-inline: 0.95em;
+  }
+  #content .joinRoom input {
+    padding-inline: 0.32em;
+  }
+  .duelFaces img:first-child:not(:last-child) {
+    display: none;
+  }
+  .duelFaces img:nth-child(2) {
+    transform: none;
+    margin: 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #overlay section:has(.joinRoom, .duelQueue) {
+    width: min(94vw, 42em);
+    padding: 0.75em 1.3em;
+    font-size: clamp(12px, 3.54vh, 15px);
+  }
+  #overlay section:has(.joinRoom, .duelQueue) h1 {
+    font-size: 1.63em;
+    margin-bottom: 0.36em;
+  }
+  #content:has(.joinRoom, .duelQueue) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55em 0.9em;
+    align-items: center;
+  }
+  #content .joinRoom,
+  .otherModes,
+  .duelQueue + p + .code,
+  #roomLink {
+    grid-column: 1/-1;
+  }
+  #content .joinRoom {
+    padding-top: 0.45em;
+  }
+  #content .joinRoom input {
+    min-height: 2.4em;
+    padding-block: 0.42em;
+  }
+  .duelQueue {
+    padding: 0;
+    font-size: 0.8em;
+  }
+  #content:has(.duelQueue) .code {
+    padding: 0.12em;
+  }
+  #roomLink {
+    grid-row: 3;
+  }
+}

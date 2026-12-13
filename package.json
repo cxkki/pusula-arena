@@ -11,13 +11,15 @@
     "format": "prettier --write src/*.js src/style.css qa/*.mjs build.mjs server.mjs launch.mjs",
     "card": "node qa/card.mjs",
     "pages": "node qa/pages.mjs",
-    "audience": "node qa/audience.mjs"
+    "audience": "node qa/audience.mjs",
+    "online": "node qa/online.mjs"
   },
   "keywords": [],
   "author": "cxkki",
   "license": "MIT",
   "type": "module",
   "dependencies": {
+    "peerjs": "1.5.5",
     "three": "^0.187.0",
     "ws": "^8.23.2"
   },

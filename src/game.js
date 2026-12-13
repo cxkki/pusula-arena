@@ -8,6 +8,7 @@ import { BY_ID } from './roster.js'
 import { moveKit } from './kits.js'
 import { emblem } from './emblems.js'
 import { selectCrew, portraits, skills } from './selection.js'
+import { openDuel } from './peer-duel.js'
 import {
   initAudience,
   publicGame,
@@ -137,7 +138,6 @@ function showGear(number) {
   clearTimeout(callTimeout)
   callTimeout = setTimeout(() => (el.hidden = true), 1050)
 }
-const previewCode = location.hash.slice(1).toUpperCase()
 view.reduceMotion(reduce)
 const stats = ['#a', '#b'].map((s) => ({
   portrait: $(s + ' img'),
@@ -156,7 +156,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => ($('#toast').hidden = true), 2600)
 }
 function message(data) {
-  if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(data))
+  socket?.send(data)
 }
 function input() {
   const has = (a, b) => Number(keys.has(a) || (!shared && keys.has(b)))
@@ -183,6 +183,7 @@ function sendInput() {
   if (!online) return
   const data = input()
   message({ type: 'input', ...data })
+  if (isPages) afterStep(!state.stop, state.mode, data)
   gearInput[slot] = 0
   lastSent = performance.now()
   jump = false
@@ -361,7 +362,7 @@ $('#stick').addEventListener('pointermove', (e) => {
 $('#settings').onclick = togglePause
 $('#crewPick').onclick = () => choose('practice')
 $('#raid').onclick = () => choose('raid')
-function choose(kind, side = 0) {
+function choose(kind, side = 0, invitation = '') {
   if (online) return
   selectCrew({
     kind,
@@ -373,7 +374,7 @@ function choose(kind, side = 0) {
       captains = ids
       chosen = true
       level = difficulty
-      if (kind === 'lobby') return lobby()
+      if (kind === 'lobby') return lobby(invitation)
       if (kind === 'pair') return pairHelp()
       if (kind === 'raid') return startRaid()
       practice()
@@ -479,13 +480,15 @@ function translateHud() {
   icon('close', 'close')
   icon('crewPick', 'crew', ' (C)')
   icon('raid', 'raidTitle', ' (V)')
-  icon('duel', online || shared ? 'menu' : 'duel')
+  const duelLabel = online || shared ? 'menu' : isPages ? 'onlineVs' : 'duel'
+  icon('duel', duelLabel)
+  $('#duel').classList.toggle('onlineMode', duelLabel === 'onlineVs')
   $('#arena').setAttribute('aria-label', t('arena'))
   $('#error').textContent = t('error')
   $('#error').dataset.models = t('modelsError')
   $('#crewPick span').textContent = t('crew')
   $('#raid span').textContent = t('raid')
-  $('#duel span').textContent = t(online || shared ? 'menu' : 'duel')
+  $('#duel span').textContent = t(duelLabel)
   $('#keys').innerHTML = `<kbd>WASD</kbd> ${t('move')} <kbd>${t('space')}</kbd> ${t('jump')}`
   for (const b of [...buttons, ...secondButtons]) {
     const captain = state.fighters[secondButtons.includes(b) ? 1 : slot].id
@@ -531,7 +534,7 @@ function pairHelp() {
   )
   $('#pairStart').onclick = localPair
   $('#pairPick').onclick = () => choose('pair')
-  $('#back').onclick = isPages ? hide : lobby
+  $('#back').onclick = () => lobby()
 }
 function pairKeys() {
   const [a, b] = captains.map(skills)
@@ -619,8 +622,54 @@ function pause() {
   $('#restart').onclick = state.raid ? startRaid : practice
   if (state.raid) $('#leaveRaid').onclick = practice
 }
-function lobby() {
-  if (isPages) return pairHelp()
+function lobby(invite = '') {
+  if (isPages) {
+    const captain = chosen ? BY_ID[captains[0]] : null
+    const code = /^[a-f0-9]{6}$/i.test(invite) ? invite.toUpperCase() : ''
+    modal(
+      'lobby',
+      t('onlineVs'),
+      `
+      <button id="onlinePick">
+        <span class="duelFaces">
+          ${captain ? '' : `<img alt="" src="${portraits.kor}">`}
+          <img alt="" src="${portraits[captain?.id || 'atlas']}">
+        </span>
+        <span>${t('pick')}</span>
+        <strong>${captain ? captain.name : t('auto')}</strong>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="peerNote"><svg aria-hidden="true"><use href="#globe"/></svg><span>${t('peerHelp')}</span></p>
+      <button class="${code ? 'navy' : 'gold'}" id="quick"><svg aria-hidden="true"><use href="#swords"/></svg>${t('quick')}</button>
+      <button class="navy" id="custom"><svg aria-hidden="true"><use href="#lock"/></svg>${t('custom')}</button>
+      <form class="row joinRoom">
+        <input aria-label="${t('code')}" maxlength="6" minlength="6" pattern="[a-fA-F0-9]{6}" required autocomplete="off" autocapitalize="characters" dir="ltr" spellcheck="false" placeholder="${t('code')}">
+        <button class="${code ? 'gold' : 'navy'}" type="submit">${t('join')}</button>
+      </form>
+      <div class="otherModes">
+        <button id="pair">${t('pair')}</button>
+        <button id="cancel">${t('bot')}</button>
+      </div>`
+    )
+    const field = $('.joinRoom input')
+    field.value = code
+    field.oninput = () => {
+      const valid = field.validity.valid
+      $('#quick').className = valid ? 'navy' : 'gold'
+      $('.joinRoom button').className = valid ? 'gold' : 'navy'
+    }
+    $('.joinRoom').onsubmit = (e) => {
+      e.preventDefault()
+      connect('code', field.value.toUpperCase())
+    }
+    $('#quick').onclick = () => connect('quick')
+    $('#custom').onclick = () => connect('private')
+    $('#onlinePick').onclick = () => choose('lobby', 0, field.value)
+    $('#pair').onclick = pairHelp
+    $('#cancel').onclick = hide
+    if (code) $('.joinRoom button').focus()
+    return
+  }
   if (isFile) {
     modal(
       'local',
@@ -657,6 +706,52 @@ function lobby() {
     connect('code', $('form input').value.trim().toUpperCase())
   }
   $('#cancel').onclick = hide
+}
+function waitingRoom(kind, code) {
+  const quick = kind === 'quick'
+  modal(
+    'waiting',
+    t('waiting'),
+    `
+    <div class="duelQueue" aria-hidden="true">
+      <img alt="" src="${portraits[chosen ? captains[0] : 'atlas']}">
+      <svg><use href="#swords"/></svg>
+      <span>?</span>
+    </div>
+    <p>${t(quick ? 'quickHelp' : 'invite')}</p>
+    ${
+      quick
+        ? `<button class="gold" id="custom"><svg aria-hidden="true"><use href="#lock"/></svg>${t('custom')}</button>`
+        : `
+      <div class="code" id="code" aria-label="${t('code')}"></div>
+      <button class="gold" id="copy"><svg aria-hidden="true"><use href="#copyLink"/></svg>${t('copy')}</button>
+      <input id="roomLink" aria-label="${t('copy')}" readonly dir="ltr" hidden>`
+    }
+    <button class="navy" id="cancel">${t('cancel')}</button>`
+  )
+  $('#cancel').onclick = dismiss
+  if (quick) {
+    $('#custom').onclick = () => {
+      disconnect()
+      connect('private')
+    }
+    return
+  }
+  $('#code').textContent = code
+  const copy = $('#copy')
+  const link = $('#roomLink')
+  link.value = location.origin + location.pathname + '#' + code
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(link.value)
+      copy.textContent = t('copied')
+    } catch {
+      if (!link.isConnected || scene !== 'waiting') return
+      link.hidden = false
+      link.focus()
+      link.select()
+    }
+  }
 }
 function end() {
   const won = state.winner === slot
@@ -715,18 +810,15 @@ function end() {
 function disconnect() {
   const old = socket
   socket = null
-  if (old) {
-    old.onclose = old.onmessage = old.onerror = old.onopen = null
-    old.close()
-  }
   online = false
+  old?.close()
 }
-function lost(reason) {
+function lost(reason, connectionError = false) {
   disconnect()
   modal(
     'left',
     reason,
-    `<p>${t('lostHelp')}</p><button class="gold" id="new">${t('newDuel')}</button><button class="navy" id="solo">${t('return')}</button>`,
+    `<p>${t(connectionError ? 'networkHelp' : 'lostHelp')}</p><button class="gold" id="new">${t('newDuel')}</button><button class="navy" id="solo">${t('return')}</button>`,
     false
   )
   $('#new').onclick = () => {
@@ -736,17 +828,30 @@ function lost(reason) {
   $('#solo').onclick = practice
 }
 function connect(kind, code) {
-  if (isPages) return
   disconnect()
   modal('connecting', t('connecting'), `<button class="navy" id="cancel">${t('cancel')}</button>`)
   $('#cancel').onclick = dismiss
+  const captain = chosen ? captains[0] : undefined
+  if (isPages) {
+    socket = openDuel({ kind, code, captain, emit: receive })
+    return
+  }
   const ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/duel')
-  socket = ws
-  ws.onopen = () => message({ type: 'join', kind, code, captain: chosen ? captains[0] : undefined })
+  socket = {
+    send(data) {
+      if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(data))
+    },
+    close() {
+      ws.onclose = ws.onmessage = ws.onerror = ws.onopen = null
+      ws.close()
+    },
+  }
+  ws.onopen = () => message({ type: 'join', kind, code, captain })
   ws.onclose = () => lost(t('lost'))
-  ws.onmessage = (e) => {
-    const msg = JSON.parse(e.data)
+  ws.onmessage = (e) => receive(JSON.parse(e.data))
+  function receive(msg) {
     if (msg.type === 'waiting') {
+      if (isPages) return waitingRoom(kind, msg.code)
       modal(
         'waiting',
         t('waiting'),
@@ -770,6 +875,7 @@ function connect(kind, code) {
       $('#cancel').onclick = dismiss
     }
     if (msg.type === 'unavailable') lost(t('unavailable'))
+    if (msg.type === 'network' || msg.type === 'lost') lost(t('lost'), true)
     if (msg.type === 'left') lost(t('leftRoom'))
     if (msg.type === 'start') {
       reset(msg.state, msg.slot, true)
@@ -903,12 +1009,18 @@ function renderState() {
   })
   return { ...state, fighters }
 }
-reset()
-if (!isFile && previewCode) {
-  history.replaceState(null, '', location.pathname)
-  if (/^[A-F0-9]{6}$/.test(previewCode)) connect('code', previewCode)
-  else if (previewCode === 'DUEL') lobby()
+function openInvite() {
+  const token = location.hash.slice(1).toUpperCase()
+  if (isFile || !/^(?:[A-F0-9]{6}|DUEL|ONLINE)$/.test(token) || socket || shared) return
+  history.replaceState(null, '', location.pathname + location.search)
+  if (token === 'DUEL') return isPages ? pairHelp() : lobby()
+  if (token === 'ONLINE') return lobby()
+  if (isPages) lobby(token)
+  else connect('code', token)
 }
+reset()
+openInvite()
+window.addEventListener('hashchange', openInvite)
 let lastFrame = -Infinity,
   forceDraw = true
 window.addEventListener('resize', () => (forceDraw = true))

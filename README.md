@@ -2,7 +2,7 @@
 
 [![Pusula Arena artwork with Atlas, Runa and Volta](docs/card.jpg)](https://cxkki.github.io/pusula-arena/)
 
-**[Play now](https://cxkki.github.io/pusula-arena/)** · [Game stats](https://cxkki.github.io/pusula-arena/stats/) · [Two players, one keyboard](https://cxkki.github.io/pusula-arena/#duel) · [Watch 15 seconds of gameplay](https://github.com/cxkki/pusula-arena/releases/download/v1.4.0/Pusula-Arena.mp4) · [Download the game](https://github.com/cxkki/pusula-arena/releases/latest)
+**[Play now](https://cxkki.github.io/pusula-arena/)** · **[Online VS](https://cxkki.github.io/pusula-arena/#online)** · [Game stats](https://cxkki.github.io/pusula-arena/stats/) · [Two players, one keyboard](https://cxkki.github.io/pusula-arena/#duel) · [Watch 15 seconds of gameplay](https://github.com/cxkki/pusula-arena/releases/download/v1.4.0/Pusula-Arena.mp4) · [Download the game](https://github.com/cxkki/pusula-arena/releases/latest)
 
 Can you keep the harbor standing through six waves? Pick one of 15 pirates. Try pulling a crowd into Runa’s whirlwind, trapping a rival in Piko’s vines or timing Volta’s shield to absorb a heavy hit. In a duel, the first player to win two rounds takes the match.
 
@@ -15,7 +15,17 @@ Pusula Arena is a free, open-source 3D fighting game built with Three.js. It run
 * [Open the game](https://cxkki.github.io/pusula-arena/) or download **Pusula-Arena.html** from [Releases](https://github.com/cxkki/pusula-arena/releases/latest) and open it offline. A move or an attack starts the clock. Escape opens the difficulty and motion settings.
 * Press **C** or select **Captains** to change captains. Select the **Captain** or **Opponent** panel above the portraits to assign either fighter. Changes take effect when you start a fresh match.
 * Press **V** or select **Raid** to start a single-player raid. Pick a captain, choose a difficulty and press **Start raid**.
-* For two players on one computer, select **Duel** on the website. In the offline build, select **Duel → Shared keyboard**. Select **Choose captains** to change the lineup.
+* For two players on one computer, select **Online VS → Shared keyboard** on the website or **Duel → Shared keyboard** offline. Select **Choose captains** to change the lineup.
+
+## Online VS
+
+[Open the online lobby](https://cxkki.github.io/pusula-arena/#online) on each device. Pick a captain or leave the selection on Auto. Each player uses the solo controls on their own keyboard or touchscreen.
+
+* **Quick match** pairs you with another person looking for a duel. Keep the tab open while you wait. When no one else is searching, you can switch to a private room.
+* **Create private room** gives you a six-character code and a **Copy room link** button. Send either to your friend. The link fills in the code so they can pick a captain before selecting **Join**. Anyone with the code can take the open slot.
+* The match starts with a three-second countdown. Win two rounds to win the duel. Both players must agree to a rematch. Closing the tab or leaving the duel ends the room.
+
+This is casual browser-to-browser play. The game contacts [PeerJS Cloud](https://peerjs.com/server/getting-started) for matchmaking only after you select an online action. WebRTC uses connection services to find a route and can expose your IP address to your opponent. There is no camera or microphone access. Connection speed, restrictive networks and service availability can affect play. If a connection fails, try another network or [share a keyboard](https://cxkki.github.io/pusula-arena/#duel).
 
 ## Game stats
 
@@ -29,9 +39,9 @@ Two flags in local storage prevent repeat counts after a reload or a new match. 
 
 The game uses [Abacus](https://v2.jasoncameron.dev/abacus/) for two public totals. The service receives the IP address and standard request headers. Counter requests omit cookies and referrers and carry no player ID, scores or input history. [Play without incrementing the totals](https://cxkki.github.io/pusula-arena/?no-count) to read them only. Offline games, local servers and forks of the game make no counter requests.
 
-## Optional two-browser duels
+## Optional local server
 
-The GitHub Pages site supports practice, Harbor Raid and shared-keyboard play. Quick match and private rooms require the included Node.js server. Build from source using the [development instructions](#development) first.
+The website works without installing a server. For local matches with a separate authoritative Node.js server, build from source using the [development instructions](#development) first.
 
 * For two browser sessions, run **Play Duel.cmd** on Windows with Node.js 20+ installed. The launcher checks or starts a loopback server and opens the lobby. Alternatively, run `node duel.cjs` and go to [the local game](http://127.0.0.1:4173/).
 * Use **Quick match** in both sessions, or **Create private room** in one and open the room link in the other. Use **Choose captain** in each lobby before connecting for a custom lineup. A guest who opens a room link joins immediately with the default second captain. To pick a captain first, open the main lobby and enter the six-character room code there. A room closes when either player leaves. Rematches require both players to accept.
@@ -51,7 +61,7 @@ A star by each fighter's Gear controls shows their running score. **Esc** shows 
 | Knock out an opponent | 100 |
 | Win a round or clear a wave | 250 |
 
-Damage beyond the target's remaining health awards no points. A first hit for 11 health earns 110 points. In network play the server calculates both totals. Only your own performance counts toward your local record, except on a shared keyboard where the higher score counts.
+Damage beyond the target's remaining health awards no points. A first hit for 11 health earns 110 points. Only your own performance counts toward your local record, except on a shared keyboard where the higher score counts.
 
 Practice, raids, shared-keyboard duels and network duels each have a separate best score. Your device stores the language and these records in the browser's local storage. Direct file play and loopback play use separate browser storage. When storage is unavailable, the current page keeps your records until closed or refreshed.
 
@@ -146,10 +156,11 @@ npm start
 * `npm run card` renders the share image using the portrait SVGs and fonts. `npm run pages` tests static hosting in a headless browser. `npm run pages -- --live` compares the public game, stats page and card byte for byte with the local files, plays a test match and reads the totals.
 * `npm run build` also generates `docs/stats/index.html`. Run `npm run audience` to test counting, touch controls, multiple tabs, opt-out and service failures using local fixtures. Automated checks never increment the public counters.
 * `node qa/reel.mjs` records a 15-second, HUD-free showcase with scripted inputs and the game sound engine. It requires FFmpeg with libx264 and AAC support.
-* `src/rules.js` runs the same 60 Hz simulation for practice, shared-keyboard play and server matches. For network play, the server validates inputs, assigns slots, resolves damage and sends state at 20 Hz. Clients interpolate frames and render effects and audio locally.
-* The Node server holds rooms in memory. Hosting online rooms would need a long-running Node service with WebSocket upgrades at `/duel`. A static host alone supports practice, raids and same-keyboard play. The public game has no account system, global leaderboard or server-side player profiles.
+* `src/peer-duel.js` opens an ordered WebRTC data channel on GitHub Pages. The waiting browser hosts the clock. In `src/duel-sync.js` the host validates both players’ inputs and sends two frames per batch. Both browsers run `src/rules.js` at 60 Hz and render from local snapshots at 20 Hz. A host controls timing, so this mode is intended for casual matches.
+* `npm run online` uses real signalling and two separate browser processes to check private invites, scoring, powers, touch controls, disconnects and an isolated quick-match queue. `npm run online -- --live` checks a private room on the published site without entering the public queue.
+* The optional Node server holds rooms in memory, validates inputs, assigns slots and sends authoritative state via WebSocket at `/duel`. Its rooms are separate from the website. The game has no accounts, global leaderboard or server-side player profiles.
 
 ## License
 
-The project's original code and artwork are released under the [MIT license](LICENSE). Three.js and ws are MIT-licensed. Lilita One and Nunito Sans are distributed under the SIL Open Font License. Their license texts are included in the applicable compiled files. The models, textures, animations, illustrations and synthesized Web Audio effects are authored locally. The [embedded audio recordings](assets/performances/CREDITS.md) are CC0.
+The project's original code and artwork are released under the [MIT license](LICENSE). Three.js, PeerJS and ws are MIT-licensed. Lilita One and Nunito Sans are distributed under the SIL Open Font License. Their license texts and dependency notices are included in the applicable compiled files. The models, textures, animations, illustrations and synthesized Web Audio effects are authored locally. The [embedded audio recordings](assets/performances/CREDITS.md) are CC0.
 

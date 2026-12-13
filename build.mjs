@@ -93,6 +93,12 @@ const html = text('src/index.html')
         'LICENSE',
         'assets/performances/CREDITS.md',
         'node_modules/three/LICENSE',
+        'node_modules/peerjs/LICENSE',
+        'node_modules/peerjs-js-binarypack/LICENSE',
+        'node_modules/@msgpack/msgpack/LICENSE',
+        'node_modules/eventemitter3/LICENSE',
+        'node_modules/webrtc-adapter/LICENSE.md',
+        'node_modules/sdp/LICENSE',
         'node_modules/@fontsource/lilita-one/LICENSE',
         'node_modules/@fontsource/nunito-sans/LICENSE',
       ]
