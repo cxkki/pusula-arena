@@ -2,7 +2,7 @@
 
 [![Pusula Arena artwork with Atlas, Runa and Volta](docs/card.jpg)](https://cxkki.github.io/pusula-arena/)
 
-**[Play now](https://cxkki.github.io/pusula-arena/)** · [Two players, one keyboard](https://cxkki.github.io/pusula-arena/#duel) · [Watch 15 seconds of gameplay](https://github.com/cxkki/pusula-arena/releases/download/v1.4.0/Pusula-Arena.mp4) · [Download the game](https://github.com/cxkki/pusula-arena/releases/latest)
+**[Play now](https://cxkki.github.io/pusula-arena/)** · [Game stats](https://cxkki.github.io/pusula-arena/stats/) · [Two players, one keyboard](https://cxkki.github.io/pusula-arena/#duel) · [Watch 15 seconds of gameplay](https://github.com/cxkki/pusula-arena/releases/download/v1.4.0/Pusula-Arena.mp4) · [Download the game](https://github.com/cxkki/pusula-arena/releases/latest)
 
 Can you keep the harbor standing through six waves? Pick one of 15 pirates. Try pulling a crowd into Runa’s whirlwind, trapping a rival in Piko’s vines or timing Volta’s shield to absorb a heavy hit. In a duel, the first player to win two rounds takes the match.
 
@@ -16,6 +16,18 @@ Pusula Arena is a free, open-source 3D fighting game built with Three.js. It run
 * Press **C** or select **Captains** to change captains. Select the **Captain** or **Opponent** panel above the portraits to assign either fighter. Changes take effect when you start a fresh match.
 * Press **V** or select **Raid** to start a single-player raid. Pick a captain, choose a difficulty and press **Start raid**.
 * For two players on one computer, select **Duel** on the website. In the offline build, select **Duel → Shared keyboard**. Select **Choose captains** to change the lineup.
+
+## Game stats
+
+The [stats page](https://cxkki.github.io/pusula-arena/stats/) shows cumulative totals for the public game since December 13, 2026. It refreshes every minute while visible. Opening the stats page alone leaves the totals unchanged.
+
+* **Visitors** counts browsers that opened the game in a visible tab.
+* **Players** counts visiting browsers where someone used a gameplay control during a match. Menus and automatic starts do not qualify. Two players sharing one keyboard count once.
+* **Play rate** is the percentage of visiting browsers that played.
+
+Two flags in local storage prevent repeat counts after a reload or a new match. These figures are estimates. One person can use several devices, clear storage or share a browser. Blocked requests and unavailable storage can leave visits out. Public counters can also receive extra requests. The figures cannot tell you how many people are online right now.
+
+The game uses [Abacus](https://v2.jasoncameron.dev/abacus/) for two public totals. The service receives the IP address and standard request headers. Counter requests omit cookies and referrers and carry no player ID, scores or input history. [Play without incrementing the totals](https://cxkki.github.io/pusula-arena/?no-count) to read them only. Offline games, local servers and forks of the game make no counter requests.
 
 ## Optional two-browser duels
 
@@ -131,7 +143,8 @@ npm start
 * `npm run build` bundles all game code, fonts, SVGs and licenses into the standalone HTML and builds the Node server in `duel.cjs`. The same HTML is written to `docs/index.html` for GitHub Pages. Restart the server after rebuilding.
 * `npm test` covers gameplay, WebSocket duels, roster, wave progression, character poses and glTF validation. `npm run check` exercises the browser UI, two browsers, recorded voice playback and a complete raid, new captain controls and projectile timing with Playwright and an installed Chrome browser. Set the CHANNEL environment variable to msedge to use Edge. Tests run headlessly on loopback or from a local file. The language check exercises all dictionaries at four viewport sizes and verifies that the language and high scores survive a reload.
 * `node qa/preview.mjs` captures the game at the first punch impact. `npm run format` formats the JS and CSS sources.
-* `npm run card` renders the share image using the portrait SVGs and fonts. `npm run pages` tests static hosting in a headless browser. `npm run pages -- --live` compares the public HTML and card byte for byte with the local files and plays a test match.
+* `npm run card` renders the share image using the portrait SVGs and fonts. `npm run pages` tests static hosting in a headless browser. `npm run pages -- --live` compares the public game, stats page and card byte for byte with the local files, plays a test match and reads the totals.
+* `npm run build` also generates `docs/stats/index.html`. Run `npm run audience` to test counting, touch controls, multiple tabs, opt-out and service failures using local fixtures. Automated checks never increment the public counters.
 * `node qa/reel.mjs` records a 15-second, HUD-free showcase with scripted inputs and the game sound engine. It requires FFmpeg with libx264 and AAC support.
 * `src/rules.js` runs the same 60 Hz simulation for practice, shared-keyboard play and server matches. For network play, the server validates inputs, assigns slots, resolves damage and sends state at 20 Hz. Clients interpolate frames and render effects and audio locally.
 * The Node server holds rooms in memory. Hosting online rooms would need a long-running Node service with WebSocket upgrades at `/duel`. A static host alone supports practice, raids and same-keyboard play. The public game has no account system, global leaderboard or server-side player profiles.

@@ -8,6 +8,15 @@ import { BY_ID } from './roster.js'
 import { moveKit } from './kits.js'
 import { emblem } from './emblems.js'
 import { selectCrew, portraits, skills } from './selection.js'
+import {
+  initAudience,
+  publicGame,
+  renderAudience,
+  refreshAudience,
+  intent,
+  cancelIntent,
+  afterStep,
+} from './audience.js'
 
 const $ = (q) => document.querySelector(q),
   $$ = (q) => Array.from(document.querySelectorAll(q))
@@ -15,6 +24,7 @@ const canvas = $('#arena'),
   hud = $('#hud'),
   overlay = $('#overlay'),
   content = $('#content')
+initAudience()
 const view = createView(canvas),
   audio = createAudio(),
   timer = new T.Timer()
@@ -91,12 +101,13 @@ function setMood(n, announce = true) {
 $('#weather').onclick = () => setMood((mood + 1) % 3)
 let callTimeout,
   voicesOn = true
-function requestGear(i, n) {
+function requestGear(i, n, event) {
   if (!canPlay() || state.mode === 'break') return
   if (state.fighters[i].gearCooldown > 0) {
     if (n !== 1) toast(t('recharge', { n: Math.ceil(state.fighters[i].gearCooldown) }))
     return
   }
+  intent(event)
   gearInput[i] = n
   audio.unlock()
   sendInput()
@@ -109,7 +120,7 @@ const gearUI = [0, 1].map((i) => {
     gearColors.map((c, i) => `<button data-gear="${i + 1}" style="--power:${c}">${i + 1}</button>`).join('') +
     '<b></b><i></i>'
   const choices = [...el.querySelectorAll('button')]
-  choices.forEach((b, j) => (b.onclick = () => requestGear(i, j + 1)))
+  choices.forEach((b, j) => (b.onclick = (e) => requestGear(i, j + 1, e)))
   $('#gearControls').append(el)
   return { el, choices, label: el.querySelector('b'), bar: el.querySelector('i') }
 })
@@ -178,6 +189,7 @@ function sendInput() {
   buffer = ''
 }
 function clearInput() {
+  cancelIntent()
   gearInput.fill(0)
   keys.clear()
   holds.clear()
@@ -228,7 +240,7 @@ window.addEventListener('keydown', (e) => {
   const second = shared && otherGears.indexOf(e.code) + 1
   if (num || second) {
     e.preventDefault()
-    if (!e.repeat) requestGear(shared && (second || pad) ? 1 : slot, second || num)
+    if (!e.repeat) requestGear(shared && (second || pad) ? 1 : slot, second || num, e)
     return
   }
   const other = shared && (otherMap[e.code] || e.code === 'Enter')
@@ -251,6 +263,7 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'Space' && e.target.tagName === 'BUTTON' && e.target.matches(':focus-visible')) return
   e.preventDefault()
   if (e.repeat) return
+  intent(e)
   audio.unlock()
   keys.add(e.code)
   if (other) {
@@ -287,6 +300,7 @@ document.addEventListener('click', (e) => {
 canvas.addEventListener('contextmenu', (e) => e.preventDefault())
 canvas.addEventListener('pointerdown', (e) => {
   if (canPlay() && (e.button === 0 || e.button === 2)) {
+    intent(e)
     canvas.setPointerCapture(e.pointerId)
     moveDown(e.pointerId, e.button === 2 ? 'dash' : 'punch')
   }
@@ -294,11 +308,13 @@ canvas.addEventListener('pointerdown', (e) => {
 buttons.forEach((b) => {
   b.addEventListener('pointerdown', (e) => {
     if (!canPlay()) return
+    intent(e)
     b.setPointerCapture(e.pointerId)
     moveDown(e.pointerId, b.dataset.move)
   })
   b.addEventListener('click', (e) => {
     if (!e.detail && canPlay()) {
+      intent(e)
       moveDown('keyboard', b.dataset.move)
       holds.delete('keyboard')
     }
@@ -306,6 +322,7 @@ buttons.forEach((b) => {
 })
 $('#jump').addEventListener('pointerdown', (e) => {
   if (!canPlay()) return
+  intent(e)
   e.currentTarget.setPointerCapture(e.pointerId)
   jump = true
   keys.add('jump')
@@ -330,6 +347,7 @@ function stick(e) {
     d = Math.max(radius, Math.hypot(x, z))
   stickX = x / d
   stickZ = z / d
+  if ((stickX || stickZ) && canPlay()) intent(e)
   $('#stick i').style.transform = 'translate(' + stickX * radius + 'px,' + stickZ * radius + 'px)'
 }
 $('#stick').addEventListener('pointerdown', (e) => {
@@ -412,6 +430,7 @@ overlay.onclick = (e) => {
   if (e.target === overlay && !$('#close').hidden) dismiss()
 }
 function reset(s = newMatch(false, captains), index = 0, connected = false, localPair = false) {
+  cancelIntent()
   state = s
   online = connected
   slot = index
@@ -442,6 +461,7 @@ function reset(s = newMatch(false, captains), index = 0, connected = false, loca
   updateHud()
 }
 function translateHud() {
+  renderAudience()
   const icon = (name, key, short = '') => {
     const button = $('#' + name)
     button.title = t(key) + short
@@ -538,6 +558,14 @@ function pause() {
     `
     <label class="row">${t('language')}<select id="language"></select></label>
     ${board.summary(state.points)}
+    ${
+      publicGame
+        ? `<a class="audience pauseStats" href="./stats/" target="_blank" rel="noopener noreferrer">
+      <span>${t('visitors')} <b data-total="visitors">—</b></span>
+      <span>${t('players')} <b data-total="players">—</b></span>
+      <svg aria-hidden="true"><use href="#externalStats"/></svg></a>`
+        : ''
+    }
     <p>${t(online ? 'onlineHelp' : shared ? 'pairHelp' : state.raid ? 'raidHelp' : 'soloHelp')}</p>
     <details><summary>${t('controls')}</summary>
     ${
@@ -565,6 +593,7 @@ function pause() {
     <button class="navy" id="restart">${t(online || shared ? 'leave' : 'restart')}</button>
     ${state.raid ? `<button id="leaveRaid">${t('return')}</button>` : ''}`
   )
+  refreshAudience()
   populate($('#language'), () => {
     translateHud()
     updateHud()
@@ -771,6 +800,7 @@ function handleEvents() {
 function updateHud() {
   board.update(state.points)
   if (mode !== state.mode || round !== state.round) {
+    $('#publicStats').hidden = !publicGame || state.mode !== 'ready'
     if (round && round !== state.round) {
       view.clear()
       $('#powerCall').hidden = true
@@ -915,7 +945,9 @@ view.renderer.setAnimationLoop(() => {
         secondLife -= DT
         if (secondLife <= 0) secondBuffer = ''
       }
+      const activeTick = !state.stop && (state.mode === 'ready' || state.mode === 'play')
       step(state, state.raid ? [cmd] : [cmd, opponent], level)
+      afterStep(activeTick, state.mode, cmd, shared ? opponent : null)
       gearInput.fill(0)
     }
     handleEvents()

@@ -23,6 +23,7 @@
   <noscript>Pusula Arena is a free 3D pirate fighting game. Enable JavaScript and WebGL 2 to play. <a href="https://github.com/cxkki/pusula-arena">Read the guide or download the source.</a></noscript>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <symbol id="externalStats" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="globe" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.85"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></g></symbol>
       <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 15.5 8 23 9.2 17.5 14.6 18.8 22 12 18.45 5.2 22 6.5 14.6 1 9.2 8.5 8Z"/></symbol>
       <symbol id="crew" viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="10" r="6"/><path d="M7 27a9 9 0 1 1 18 0ZM2 12a5 5 0 0 1 6-5q-2 6 3 9a5 5 0 0 1-9-4Zm28 0a5 5 0 0 0-6-5q2 6-3 9a5 5 0 0 0 9-4ZM0 25q0-7 8-7-3 3-3 7Zm32 0q0-7-8-7 3 3 3 7Z"/></g></symbol>
@@ -83,6 +84,13 @@
         <button data-move="slam" ><div><img src="[asset:slam]" alt=""><i></i><b></b></div><kbd>R</kbd><span>Shockwave</span></button>
         <button data-move="dash" ><div><img src="[asset:dash]" alt=""><i></i><b></b></div><kbd>Shift</kbd><span>Dash</span></button>
       </div>
+      <a id="publicStats" class="audience" href="./stats/" target="_blank" rel="noopener noreferrer" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z" stroke="currentColor" stroke-width="2.3" fill="none"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+        <span data-total="visitors">—</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20Q0 21 2 12L3 7Q4 4 8 5L12 6L16 5Q20 4 21 7L22 12Q24 21 20 20L16 16H8Z" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M5 11H11M8 8V14" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="17.5" cy="9.5" r="1.45"/><circle cx="15" cy="12.5" r="1.45"/></g></svg>
+        <span data-total="players">—</span>
+        <svg aria-hidden="true"><use href="#externalStats"/></svg>
+      </a>
       <div id="buttons">
         <label id="languageControl" class="circle"><svg><use href="#globe"/></svg><select id="lang" aria-label="Language"></select></label>
         <button id="weather" class="circle" aria-label="Sky" ><svg><use href="#sunset"/></svg></button>

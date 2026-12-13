@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#06172d">
+  <title>Arena stats · Pusula Arena</title>
+  <meta name="description" content="See how many browsers have visited Pusula Arena and how many started playing the free 3D pirate brawler.">
+  <link rel="icon" href="[asset:captain]">
+  <style>
+    /*FONTS*/
+    * { box-sizing: border-box }
+    :root {
+      color-scheme: dark;
+      --ink: #05152a;
+      --gold: #ffd465;
+      --cream: #fff9e7;
+      --sea: #76f5ec;
+      --faint: #bad6e8;
+      --border: #88d9ff38;
+      --width: 64rem;
+      --gap: clamp(1rem, 3.9vw, 2.75rem);
+      --mast: clamp(16rem, 30vw, 21rem);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font: 900 1rem/1.5 Nunito, system-ui, sans-serif;
+      color: var(--cream);
+      background: radial-gradient(ellipse at 50% 20rem, #104061, #081f3b 58%, #06162b);
+      padding: env(safe-area-inset-top) max(1.05rem, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(1.05rem, env(safe-area-inset-left));
+    }
+    a { color: inherit; text-decoration: none }
+    a:focus-visible, button:focus-visible { outline: 3px solid white; outline-offset: 6px }
+    svg { display: block; flex-shrink: 0 }
+    .horizon {
+      position: absolute;
+      inset: 0 0 auto;
+      height: calc(var(--mast) + 10rem + env(safe-area-inset-top));
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        repeating-conic-gradient(from 7deg at 69% 61%, #adf9ff08 0 9deg, transparent 9deg 18deg),
+        radial-gradient(ellipse at 69% 65%, #64e0e1, #1889a6 26%, #0c466e 55%, #071b36 87%);
+      mask-image: linear-gradient(black 68%, transparent);
+    }
+    .horizon svg {
+      position: absolute;
+      height: 100%;
+      width: max(100%, 86rem);
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    header, main, footer {
+      position: relative;
+      max-width: var(--width);
+      margin: auto;
+    }
+    header, .actions, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+    }
+    header { height: 5.75rem; border-bottom: 1px solid var(--border) }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .3em;
+      min-height: 2.8rem;
+      text-transform: uppercase;
+      font: 400 clamp(1.25rem, 3.25vw, 1.8rem)/1 Lilita, sans-serif;
+      transform: skewX(-5deg);
+      white-space: nowrap;
+      text-shadow: 0 .11em var(--ink);
+      -webkit-text-stroke: .15em var(--ink);
+      paint-order: stroke fill;
+    }
+    .brand b { font-weight: inherit; color: var(--gold) }
+    .brand svg { width: 1.4em; transform: skewX(5deg) rotate(15deg) }
+    .play, #refresh {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      gap: .55em;
+      padding: .55rem 1.25rem;
+      min-height: 2.75rem;
+      border-radius: .8rem;
+      font: 400 1.16rem/1.1 Lilita, sans-serif;
+      cursor: pointer;
+      transition: transform .12s, filter .12s;
+    }
+    .play {
+      color: #0c1e39;
+      background: linear-gradient(#ffe587, #ffc033);
+      border: 2px solid #fff0a5;
+      box-shadow: 0 3px #a95b1a, 0 4px 0 3px var(--ink), 0 7px 14px #0003;
+    }
+    .play svg { width: .8em }
+    .intro {
+      min-height: calc(var(--mast) - 5.75rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.7rem .4rem 2.4rem;
+    }
+    h1 {
+      font: 400 clamp(2.9rem, 8.3vw, 6.25rem)/1 Lilita, sans-serif;
+      margin: 0;
+      letter-spacing: -.025em;
+      transform: skewX(-6deg) rotate(-2deg);
+      text-transform: uppercase;
+      paint-order: stroke fill;
+      -webkit-text-stroke: .105em var(--ink);
+      text-shadow: 0 .046em #6190b2, 0 .092em var(--ink), 0 .108em .1em #02132977;
+    }
+    h1 span { color: var(--gold); text-shadow: 0 .046em #ce6a19, 0 .092em var(--ink) }
+    .since {
+      display: flex;
+      align-items: center;
+      gap: .52em;
+      color: #ecfaff;
+      margin: 1.55rem 0 0 .15rem;
+      text-shadow: 0 1px 3px #06162b, 0 1px 6px #06162b;
+    }
+    .since svg { width: 1.25em; color: var(--sea) }
+    .crew {
+      position: relative;
+      width: min(41%, 24rem);
+      aspect-ratio: 2.15;
+      flex-shrink: 0;
+      transform: rotate(-4deg);
+    }
+    .crew img {
+      display: block;
+      position: absolute;
+      width: 39%;
+      aspect-ratio: 1;
+      top: 14%;
+      border: .22em solid var(--cream);
+      border-radius: 50%;
+      background: var(--ink);
+      box-shadow: 0 0 0 .25em var(--ink), 0 .33em 0 .24em var(--ink), 0 .55em 1em .3em #03234380;
+    }
+    .crew .left { transform: rotate(-10deg); border-color: #9cfff7 }
+    .crew .right { right: 0; transform: rotate(12deg) }
+    .crew .center { width: 49%; left: 25.5%; top: -3%; border: .35em solid #ffc743 }
+    .crew::before, .crew::after {
+      content: '';
+      position: absolute;
+      width: 7%;
+      aspect-ratio: .74;
+      background: var(--gold);
+      z-index: 1;
+      top: -6%;
+      left: 8%;
+      clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    }
+    .crew::after { top: 82%; left: 87%; background: var(--cream); transform: rotate(9deg) }
+    .board {
+      background: linear-gradient(115deg, #123659, #082443 48%, #0b2d49);
+      border: 2px solid #75c4e378;
+      border-radius: 1.65rem;
+      box-shadow: 0 0 0 4px var(--ink), 0 7px 0 4px var(--ink), 0 20px 30px #0003;
+      overflow: hidden;
+    }
+    dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 2.25rem 0 }
+    dl > div {
+      display: grid;
+      gap: .85rem;
+      padding-inline: var(--gap);
+      --accent: var(--gold);
+      container-type: inline-size;
+    }
+    dl > div + div { border-left: 1px solid var(--border); --accent: var(--sea) }
+    dl > div:last-child { --accent: #c2d9ff }
+    dt {
+      display: flex;
+      align-items: center;
+      gap: .5em;
+      font: 400 clamp(1.2rem, 2.2vw, 1.65rem)/1.2 Lilita, sans-serif;
+    }
+    dt svg { width: 1.2em; color: var(--accent) }
+    dd { margin: 0 }
+    .number {
+      color: var(--accent);
+      font: 400 clamp(2rem, 7vw, 4.65rem)/1 Lilita, sans-serif;
+      letter-spacing: -.015em;
+      text-shadow: 0 .055em #041329;
+      overflow-wrap: anywhere;
+      font-size: min(4.65rem, 26cqi);
+    }
+    .detail { color: var(--faint); font-size: .94rem }
+    progress {
+      display: block;
+      width: 100%;
+      height: .9rem;
+      margin: .28rem 0 0;
+      border: 0;
+      border-radius: 1rem;
+      appearance: none;
+      background: #04152b;
+      box-shadow: 0 1px #80dbff52;
+      overflow: hidden;
+      --fill: linear-gradient(90deg, #19b6c8, #70f8d7);
+    }
+    progress::-webkit-progress-bar { background: #04152b }
+    progress::-webkit-progress-value { background: var(--fill); border-radius: 1rem }
+    progress::-moz-progress-bar { background: var(--fill); border-radius: 1rem }
+    progress:not([value]) { visibility: hidden }
+    .actions {
+      border-top: 1px solid var(--border);
+      background: #061b33bf;
+      padding: 1rem var(--gap);
+    }
+    noscript p { margin: 0; padding: 1rem var(--gap) }
+    #updated {
+      display: flex;
+      align-items: center;
+      gap: .72em;
+      color: #d3e4f2;
+      font-size: .94rem;
+      overflow-wrap: anywhere;
+      margin: 0;
+    }
+    #updated::before {
+      content: '';
+      flex-shrink: 0;
+      background: var(--sea);
+      width: .55em;
+      height: .55em;
+      border-radius: 50%;
+      box-shadow: 0 0 0 .28em #6bdfdf1a;
+    }
+    #refresh {
+      border: 1px solid #67bfdaab;
+      background: #123759;
+      color: #b7f5ff;
+      font-size: 1.05rem;
+    }
+    #refresh svg { width: 1.1em }
+    #refresh:disabled { cursor: wait; opacity: .78 }
+    [data-state="error"] #updated { color: #ffd1b6 }
+    [data-state="error"] #updated::before { background: #ff955e; box-shadow: 0 0 0 .28em #ffae6c1a }
+    [data-state="error"] #refresh { color: var(--gold); border-color: currentColor }
+    [data-state="loading"] #updated::before { background: var(--gold) }
+    [data-state="loading"] #refresh svg { animation: turn 1.2s linear infinite }
+    @keyframes turn { to { transform: rotate(360deg) } }
+    @media (hover: hover) {
+      .play:hover, #refresh:enabled:hover { transform: translateY(-2px); filter: brightness(1.15) }
+      footer a:hover { color: white; text-decoration: underline }
+    }
+    .play:active, #refresh:enabled:active { transform: translateY(2px) }
+    .notes {
+      margin: 2.45rem .25rem 2rem;
+      display: flex;
+      gap: .9rem;
+      color: var(--faint);
+      font-size: .98rem;
+    }
+    .notes svg { width: 1.45rem; height: 1.45rem; color: var(--sea) }
+    .notes h2 { font: 400 1.28rem/1.16 Lilita, sans-serif; color: var(--cream); margin: 0 }
+    .notes p { margin: .42rem 0 0; max-width: 53rem }
+    .notes a { color: #9be4ff; text-decoration: underline; text-underline-offset: .15em }
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--faint);
+      font-size: .9rem;
+      padding: .85rem 0 1.5rem;
+    }
+    footer a { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; color: #9be4ff }
+    footer svg { width: 1.12em }
+    @media (max-width: 56rem) {
+      .crew { font-size: 1.5vw }
+      .detail { font-size: .86rem }
+      .since { font-size: .92rem }
+      dl { padding-block: 1.75rem }
+      dl > div { gap: .65rem }
+    }
+    @media (max-width: 44rem) {
+      :root { --mast: clamp(13.75rem, 45vw, 15.75rem); --gap: clamp(1.1rem, 5vw, 2rem) }
+      header { height: 4.8rem }
+      .intro { min-height: calc(var(--mast) - 4.8rem); padding: 1.65rem .16rem 1.95rem; gap: 0 }
+      h1 { font-size: 9.1vw }
+      .crew { width: 39%; font-size: 1.48vw }
+      .since { margin-top: 1rem; font-size: clamp(.74rem, 2.65vw, .9rem) }
+      .brand { font-size: clamp(1.12rem, 4vw, 1.55rem) }
+      .play, #refresh { font-size: 1rem; padding-inline: .85rem; gap: .38em }
+      .board { border-radius: 1.3rem }
+      dl { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--gap) 0 }
+      dl > div { gap: .55rem }
+      dl > div:last-child {
+        grid-column: 1/-1;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        border-left: 0;
+        border-top: 1px solid var(--border);
+        padding: 1rem 0 0;
+        margin: var(--gap) var(--gap) 0;
+      }
+      dt { gap: .4em }
+      #rate { font-size: 2.1rem }
+      .track { grid-column: 1/-1 }
+      progress { margin: 0 }
+      .notes { margin: 2rem 0 1.6rem; font-size: .88rem; gap: .6rem }
+      .actions { padding-block: .85rem }
+      #updated { font-size: .84rem; line-height: 1.3 }
+      footer { font-size: .83rem }
+    }
+    @media (max-width: 30rem) {
+      h1 { font-size: 11vw; max-width: 4em; line-height: .96 }
+      .crew { width: 46%; font-size: 1.9vw; margin-right: .18rem }
+      .intro { padding-block: 1.3rem 1.75rem }
+      .since { font-size: .75rem; margin-top: .75rem; gap: .3rem; line-height: 1.3 }
+      .since svg { display: none }
+      .play { padding-inline: .7rem }
+      .detail { font-size: .8rem; line-height: 1.35 }
+      dt { font-size: 1.15rem }
+      .notes { gap: .45rem }
+      footer { flex-wrap: wrap; gap: 0 .55rem }
+    }
+    @media (max-width: 22rem) {
+      .brand svg { display: none }
+      .play, #refresh { padding-inline: .55rem }
+      .actions { padding-inline: .95rem }
+      .since { font-size: .7rem }
+      dt { font-size: 1rem }
+      .notes svg { display: none }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important }
+    }
+  </style>
+  <noscript><style>.actions { display: none }</style></noscript>
+</head>
+<body data-state="loading">
+  <div class="horizon" aria-hidden="true">
+    <svg viewBox="0 0 1600 480" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ocean" x2="0" y2="1">
+          <stop stop-color="#35b3c2"/>
+          <stop offset=".2" stop-color="#117696"/>
+          <stop offset="1" stop-color="#082849"/>
+        </linearGradient>
+        <linearGradient id="tower" x2="0" y2="1">
+          <stop stop-color="#165178"/>
+          <stop offset="1" stop-color="#093456"/>
+        </linearGradient>
+      </defs>
+      <g fill="#88ecff30">
+        <path d="M0 174h29q24-18 50-8 22-45 67-28 15-6 28 9l42 3-81 4-6 6 136 13-145 5-18 6H0Z"/>
+        <path d="M1600 90h-89q-37-23-54-16-16-26-50-19-33-10-49 14l-91 8 151 3 14 8-83 8 251 4Z"/>
+        <path d="M1202 220l165-14q26-32 58-19 34-56 77-17 26-9 49 25l49-2v28Z"/>
+      </g>
+      <path d="M0 224l38-9 24 11 22 17 102-17 68 27 52-13 68 42 356 11 458-8 156-37 34 8 131-39 47 20 44-10v91H0Z" fill="#137593"/>
+      <path d="M0 289h1600v191H0Z" fill="url(#ocean)"/>
+      <path d="M0 288h1600l-91 3-564 3Z M0 325l215-8 111 6-188 3Z M1253 337l275-10 72 3v6Z M55 359l268-8 60 8Z M1210 367l322-12-66 10Z M0 396l208-14 145 8Z M1346 402l254-15v11Z" fill="#79e4f282"/>
+      <g fill="url(#tower)">
+        <path d="M0 298v-58l64 13 8 10 54-5 24-19 42 8 32 29 24 4 25 21Z"/>
+        <path d="M142 245l7-80h22l7 83Zm-1-76v-7h38v7Zm7-7v-18h24v18Zm-5-18 17-17 17 17Zm16-12v-9h2v9Z"/>
+        <path d="M1600 305v-79l-31-9-18 15-38-11-42 30-58 6-30 21-62 28Z"/>
+        <path d="M1454 276q12-69 56-94-41 19-64 91Z"/>
+        <path d="M1503 186q-43-16-69 18l31-13-4 5 38-7q-31 13-29 44l9-15-1 6 28-34q26 7 36 39 5-30-25-43l40 6-5-5 22 5q-16-22-58-11 13-23 42-25-31-12-49 18-21-46-67-28 29 1 36 11l-2-7Z"/>
+      </g>
+      <path d="M153 148h14v11h-14Z M157 190h6v12h-6Z M156 221h6v12h-6Z" fill="#ffe38b"/>
+      <path d="M164 151l174-33v69l-174-30Z" fill="#ffe5a627"/>
+      <path d="M216 112q15-6 26 6 0-19 28-19-22 8-26 27Q232 113 216 112Zm65 3q10 2 14 10 9-9 19-6-12 3-20 12Z" fill="#9dffff90"/>
+    </svg>
+  </div>
+
+  <header>
+    <a class="brand" href="../" aria-label="Pusula Arena home">
+      <svg viewBox="0 0 50 50" aria-hidden="true">
+        <circle cx="25" cy="25" r="18" stroke="#06172d" stroke-width="6" fill="#0c647d"/>
+        <circle cx="25" cy="25" r="18" stroke="#ffd465" stroke-width="2" fill="none"/>
+        <path fill="#ffc047" stroke="#06172d" stroke-width="2" stroke-linejoin="round" d="M25 1l5 18 19 6-19 5-5 19-5-19L1 25l19-6Z"/>
+        <path fill="#fff9df" d="M25 5v20l-4-5Zm20 20H25l5-5ZM25 45V25l4 4ZM5 25h20l-5 4Z"/>
+        <circle cx="25" cy="25" r="4" fill="#72f5e9" stroke="#06172d" stroke-width="2"/>
+      </svg>
+      <span>Pusula <b>Arena</b></span>
+    </a>
+    <a class="play" href="../">
+      <svg viewBox="0 0 18 20" fill="currentColor" aria-hidden="true"><path d="M1 3Q1 0 4 1l12 7q3 2 0 4L4 19q-3 1-3-2Z"/></svg>
+      Play game
+    </a>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Arena <span>stats</span></h1>
+        <p class="since">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="3"/>
+            <path d="M7 3v4m10-4v4M3 10h18M8 15h1m4 0h3"/>
+          </svg>
+          <span>Since <time datetime="2026-12-13">December 13, 2026</time></span>
+        </p>
+      </div>
+      <div class="crew" aria-hidden="true">
+        <img class="left" alt="" src="[asset:runa]">
+        <img class="right" alt="" src="[asset:volta]">
+        <img class="center" alt="" src="[asset:captain]">
+      </div>
+    </div>
+
+    <section class="board" aria-label="Estimated browser counts">
+      <dl>
+        <div>
+          <dt>
+            <svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+              <circle cx="11" cy="8" r="5.4"/>
+              <path d="M1 23a10 9 0 1 1 20 0q0 2-2 2H3q-2 0-2-2Zm16-10a8 8 0 0 0 1-9 5 5 0 1 1-1 9Zm6 11a11 11 0 0 0-3-9 8 8 0 0 1 7 8q0 1-1 1Z"/>
+            </svg>
+            Visitors
+          </dt>
+          <dd class="number" id="visitors">—</dd>
+          <dd class="detail">Browsers that visited</dd>
+        </div>
+        <div>
+          <dt>
+            <svg viewBox="0 0 32 28" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 5h12q6 0 7 6l2 9c1 6-4 8-8 4l-3-4h-8l-3 4c-4 4-9 2-8-4l2-9q1-6 7-6Zm-1 4v3H6v3h3v3h3v-3h3v-3h-3V9Zm11 4a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6Zm4-4a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 1 0 24 9Z"/>
+            </svg>
+            Players
+          </dt>
+          <dd class="number" id="players">—</dd>
+          <dd class="detail">Browsers that played</dd>
+        </div>
+        <div>
+          <dt>
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="14" cy="14" r="10.5" opacity=".3"/>
+              <path d="M14 3.5a10.5 10.5 0 1 1-10.5 10.5"/>
+              <path d="m10 14 3 3 6-6" stroke-width="2.7"/>
+            </svg>
+            Play rate
+          </dt>
+          <dd class="number" id="rate">—</dd>
+          <dd class="track"><progress id="progress" max="100" aria-label="Share of visiting browsers that played"></progress></dd>
+        </div>
+      </dl>
+      <div class="actions">
+        <p id="updated" role="status" aria-live="polite" aria-atomic="true">Loading stats…</p>
+        <button id="refresh" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.65" aria-hidden="true">
+            <path d="M21 4v6h-6M3 20v-6h6M4 9a9 9 0 0 1 17 1m-1 5a9 9 0 0 1-17-1"/>
+          </svg>
+          Refresh
+        </button>
+      </div>
+      <noscript><p>Enable JavaScript to load these stats.</p></noscript>
+    </section>
+    <section class="notes" aria-labelledby="about">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="M12 11v6" stroke-linecap="round"/>
+        <circle cx="12" cy="7" r="1.25" fill="currentColor" stroke="none"/>
+      </svg>
+      <div>
+        <h2 id="about">How counting works</h2>
+        <p>A browser counts as a visitor when it opens the game and as a player on the first gameplay input. Play rate is the percentage of visitors who played.</p>
+        <p>These are estimates. One person can use several browsers, and several people can share one.</p>
+        <p>Abacus receives standard web requests for these totals. <a href="https://github.com/cxkki/pusula-arena#game-stats" rel="noreferrer">How we handle data</a> · <a href="../?no-count">Play without adding to the totals</a></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>This page only reads totals.</span>
+    <a href="https://github.com/cxkki/pusula-arena">
+      Source on GitHub
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+    </a>
+  </footer>
+  <script>/*STATS_APP*/</script>
+</body>
+</html>

@@ -104,6 +104,38 @@ writeFileSync('Pusula-Arena.html', html)
 mkdirSync('docs', { recursive: true })
 writeFileSync('docs/index.html', html)
 writeFileSync('docs/.nojekyll', '')
+const statsJS = (
+  await build({
+    entryPoints: ['src/stats.js'],
+    target: 'es2022',
+    write: false,
+    format: 'iife',
+    bundle: true,
+    minify: true,
+  })
+).outputFiles[0].text
+const statsHTML = text('src/stats.html')
+  .replace(
+    images,
+    (_, name) => 'data:image/svg+xml;base64,' + readFileSync('assets/' + name + '.svg').toString('base64')
+  )
+  .replace('/*FONTS*/', () => fontCss)
+  .replace('/*STATS_APP*/', () => statsJS.replace(/<\/script/gi, '<\\/script'))
+  .replace(
+    '</body>',
+    () =>
+      '<template id="licenses">' +
+      [
+        'LICENSE',
+        'node_modules/@fontsource/lilita-one/LICENSE',
+        'node_modules/@fontsource/nunito-sans/LICENSE',
+      ]
+        .map((p) => text(p).replaceAll('&', '&amp;').replaceAll('<', '&lt;'))
+        .join('\n\n') +
+      '</template></body>'
+  )
+mkdirSync('docs/stats', { recursive: true })
+writeFileSync('docs/stats/index.html', statsHTML)
 console.log('Pusula-Arena.html — ' + Math.round(Buffer.byteLength(html) / 1024) + ' KiB')
 // Keep the Windows release usable on machines that have Node but no npm cache.
 await build({

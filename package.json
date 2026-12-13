@@ -10,7 +10,8 @@
     "local": "node launch.mjs",
     "format": "prettier --write src/*.js src/style.css qa/*.mjs build.mjs server.mjs launch.mjs",
     "card": "node qa/card.mjs",
-    "pages": "node qa/pages.mjs"
+    "pages": "node qa/pages.mjs",
+    "audience": "node qa/audience.mjs"
   },
   "keywords": [],
   "author": "cxkki",

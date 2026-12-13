@@ -15,6 +15,15 @@ try {
   p.setDefaultTimeout(18000)
   p.on('pageerror', (e) => errors.push(e.message))
   p.on('websocket', (s) => sockets.push(s.url()))
+  await p.route('https://abacus.jasoncameron.dev/**', (route) => {
+    if (!new URL(route.request().url()).pathname.startsWith('/get/')) {
+      errors.push('Automated checks must not change the public totals')
+      return route.abort()
+    }
+    return live
+      ? route.continue()
+      : route.fulfill({ json: { value: 0 }, headers: { 'Access-Control-Allow-Origin': '*' } })
+  })
   if (!live)
     await p.route(url, (route) =>
       route.fulfill({ path: 'docs/index.html', contentType: 'text/html; charset=utf-8' })
@@ -56,6 +65,13 @@ try {
   await p.goto(url + '#duel')
   await p.locator('#pairPick').click()
   assert.equal(await p.locator('.crewCard').count(), 15)
+  if (live) {
+    const stats = await p.goto(url + 'stats/')
+    assert.equal(stats.status(), 200)
+    assert.ok((await stats.body()).equals(readFileSync('docs/stats/index.html')))
+    await p.waitForFunction(() => document.body.dataset.state === 'ready')
+    console.log('Read-only stats:', await p.locator('#visitors, #players, #rate').allTextContents())
+  }
   assert.deepEqual(errors, [])
   assert.deepEqual(sockets, [])
   console.log(
